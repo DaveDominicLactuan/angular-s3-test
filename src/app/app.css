@@ -1,0 +1,487 @@
+/* ========================================== */
+/* 1. GALLERY GRID LAYOUT                     */
+/* ========================================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.gallery-tile {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.gallery-tile img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+.tile-label {
+  padding: 8px;
+  font-size: 12px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ========================================== */
+/* 2. BASE MODAL STYLES (Backdrops & Wrappers)*/
+/* ========================================== */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  z-index: 2001;
+}
+
+.modal-content img {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 4px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* ========================================== */
+/* 3. MAIN VIEWER: 2-COLUMN LAYOUT            */
+/* ========================================== */
+.main-view-container {
+  display: flex;
+  flex-direction: row;
+  width: 90vw;
+  max-width: 1200px;
+  height: 80vh;
+  background: transparent; /* Fixes the white box issue */
+  border: none;
+  box-shadow: none; 
+  position: relative;
+}
+
+.image-display-panel {
+  flex: 2;
+  background: #121212;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  border-radius: 12px 0 0 12px; /* Rounds only the outer left corners */
+}
+
+.full-screen-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.info-panel {
+  flex: 1;
+  min-width: 320px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0 12px 12px 0; /* Rounds only the outer right corners */
+  box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+}
+
+.info-header {
+  padding: 15px 20px;
+  background: #f4f7f6;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-content {
+  padding: 20px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+/* ========================================== */
+/* 4. SPLIT-VIEW MODAL (Search Results)       */
+/* ========================================== */
+.split-modal {
+  display: flex;
+  flex-direction: row;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  max-width: 80vw;
+  min-height: 50vh;
+}
+
+.split-image {
+  flex: 2;
+  background: #222;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.split-image img {
+  max-width: 100%;
+  max-height: 85vh;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.split-data {
+  flex: 1;
+  padding: 30px;
+  background: #f9f9f9;
+  position: relative;
+  min-width: 300px;
+  border-left: 1px solid #ddd;
+}
+
+.data-item {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.data-item strong {
+  color: #333;
+  font-size: 14px;
+}
+
+.data-item span {
+  font-size: 13px;
+  color: #555;
+  word-break: break-all;
+  background: #fff;
+  padding: 8px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+}
+
+/* ========================================== */
+/* 5. COPY & METADATA DIALOG                  */
+/* ========================================== */
+.copy-modal {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  min-width: 350px;
+  max-width: 600px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.copy-modal h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.metadata-box {
+  background: #f4f6f8;
+  border: 1px solid #dce0e4;
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.meta-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.meta-row:last-child {
+  margin-bottom: 0;
+}
+
+.meta-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5c6ac4;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.meta-value {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  height: 100px;
+  overflow: hidden;
+  color: #333;
+  background: #fff;
+  padding: 6px 10px;
+  border: 1px solid #e1e5e9;
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+.highlight-row .meta-label { color: #28a745; }
+.highlight-row .meta-value { border-color: #28a745; background: #f4fff6; }
+
+/* ========================================== */
+/* 6. FORMS & BUTTONS UI KIT                  */
+/* ========================================== */
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.filename-input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Standardized Button Classes */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.close-btn-small {
+  background: transparent;
+  color: #888;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  padding: 10px 15px;
+  background: transparent;
+  border: 1px solid #999;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.store-btn {
+  padding: 10px 15px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.store-btn:disabled { background: #94d3a2; cursor: not-allowed; }
+
+.id-btn, .action-btn-fill {
+  padding: 10px 15px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.id-btn:hover, .action-btn-fill:hover { background: #0056b3; }
+
+.action-btn-outline {
+  padding: 10px 15px;
+  background: transparent;
+  color: #007bff;
+  border: 1px solid #007bff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Danger Button in the Info Panel */
+.action-btn-danger {
+  padding: 10px 15px;
+  background: transparent;
+  color: #dc3545;
+  border: 1px solid #dc3545;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+.action-btn-danger:hover {
+  background: #dc3545;
+  color: white;
+}
+
+/* Confirmation Modal Styling */
+.confirm-modal {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  min-width: 350px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.highlight-key {
+  font-family: 'Courier New', Courier, monospace;
+  background: #f4f6f8;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  margin: 10px 0;
+  word-break: break-all;
+}
+
+.warning-text {
+  color: #dc3545;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.delete-confirm-btn {
+  padding: 10px 20px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.delete-confirm-btn:disabled {
+  background: #e4949b;
+  cursor: not-allowed;
+}
+
+/* Custom Gallery Window Container */
+.custom-gallery-window {
+  margin: 30px 0;
+  padding: 20px;
+  background: #f4f7f6;
+  border-radius: 8px;
+  border: 1px solid #dce0e4;
+}
+
+.custom-gallery-window h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* Horizontal Scroll Layout */
+.scrollable-tray {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto; /* Enables horizontal scrolling */
+  padding-bottom: 15px; /* Leaves room for the scrollbar */
+}
+
+/* Individual Tiles in the Tray */
+.tray-tile {
+  position: relative;
+  min-width: 160px; /* Prevents squishing */
+  max-width: 160px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+  flex-shrink: 0; /* Forces the flex container to scroll instead of shrinking items */
+}
+
+.tray-tile:hover {
+  transform: translateY(-3px);
+}
+
+.tray-tile img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+.tray-label {
+  padding: 8px;
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #555;
+}
+
+/* Small Remove Button for the Tray */
+.remove-tray-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(220, 53, 69, 0.85);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+}
+.remove-tray-btn:hover {
+  background: #dc3545;
+}
+
+/* Empty State Styling */
+.empty-state {
+  width: 100%;
+  text-align: center;
+  padding: 30px;
+  color: #777;
+  font-style: italic;
+  background: #e9ecef;
+  border-radius: 6px;
+}
+
+/* Success Button Style (For your info-actions panel) */
+.action-btn-success {
+  padding: 10px 15px;
+  background: transparent;
+  color: #28a745;
+  border: 1px solid #28a745;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.action-btn-success:hover {
+  background: #28a745;
+  color: white;
+}
